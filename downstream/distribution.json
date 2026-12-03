@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "hermes-agent-windows",
+  "display_name": "Hermes Agent Windows Workstation Edition",
+  "version": "0.24.0",
+  "version_source": "downstream",
+  "repository": {
+    "slug": "zapabob/hermes-agent-windows",
+    "web": "https://github.com/zapabob/hermes-agent-windows",
+    "https": "https://github.com/zapabob/hermes-agent-windows.git",
+    "ssh": "git@github.com:zapabob/hermes-agent-windows.git",
+    "raw_base": "https://raw.githubusercontent.com/zapabob/hermes-agent-windows",
+    "archive_base": "https://github.com/zapabob/hermes-agent-windows/archive"
+  },
+  "upstream": {
+    "slug": "NousResearch/hermes-agent",
+    "version": "0.21.5",
+    "release_commit_sha": "f97608f178d1ffeca59860195ab7da295f7c8e5f",
+    "snapshot_sha": "b51c055a12220f8c7c18660e8599365012e19532"
+  },
+  "platform": {
+    "os": "windows",
+    "architectures": [
+      "x64"
+    ],
+    "tier": 1
+  },
+  "channels": {
+    "default": "stable",
+    "supported": [
+      "stable",
+      "preview"
+    ]
+  },
+  "update": {
+    "branch": "main",
+    "allow_upstream_sync": false
+  }
+}

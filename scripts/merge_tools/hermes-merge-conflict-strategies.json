@@ -1,0 +1,555 @@
+{
+  "pinned_upstream_sha": "auto",
+  "default_action": "manual_api_followup",
+  "audit_ignore_missing": [
+    "plugins/hermes-achievements/docs/achievements-performance-implementation-*.md",
+    "plugins/hermes-achievements/docs/achievements-performance-spec.md",
+    "plugins/observability/nemo_relay/**"
+  ],
+  "overlay_sanitizers": {
+    "toolsets.py": {
+      "replace_fork_region_with_upstream": {
+        "start_anchor": "\"cronjob\",",
+        "end_anchor": "# Home Assistant smart home control"
+      },
+      "drop_fork_line_substrings": [
+        "\"send_message\",",
+        "# Cross-platform messaging (gated on gateway running via check_fn)"
+      ],
+      "note": "Upstream #47856 removed agent-callable send_message and reordered kanban after homeassistant; replay fork VRChat/VOICEVOX deltas only."
+    }
+  },
+  "blocker_actions": ["official_with_overlay", "manual_api_followup"],
+  "post_merge_invariants": {
+    "hermes_cli/commands.py": "command_registry",
+    "hermes_cli/cli_command_names.py": "canonical_cli_names"
+  },
+  "post_merge_auto_overlay_paths": ["hermes_cli/commands.py"],
+  "dirty_tree_ignore": [
+    ".cursor/hooks/state/*",
+    ".specstory/**",
+    ".claude/**",
+    ".cursor/**",
+    "_docs/merge-reports/*",
+    "_docs/*merge-conflict-resolution*",
+    "_docs/upstream-main-diff-inventory.*",
+    "vendor/openclaw-mirror/**/scripts/generated/*",
+    "vendor/openclaw-mirror/**/web_scavenge.log",
+    "debug-*",
+    "logs/*",
+    "*.log",
+    "tmp-*"
+  ],
+  "rules": [
+    {
+      "pattern": "uv.lock",
+      "action": "upstream",
+      "note": "Official lockfile carries dependency and vulnerability fixes."
+    },
+    {
+      "pattern": "**/package-lock.json",
+      "action": "upstream",
+      "note": "Official npm lockfiles carry dependency and vulnerability fixes."
+    },
+    {
+      "pattern": "tests/tools/test_website_policy.py",
+      "action": "upstream",
+      "note": "Official upstream removed test_website_policy.py; follow upstream deletion."
+    },
+    {
+      "pattern": "apps/desktop/src/app/session/hooks/use-prompt-actions.ts",
+      "action": "upstream",
+      "note": "Official desktop split moved this hook into use-prompt-actions/; drop the deleted legacy file during sync."
+    },
+    {
+      "pattern": "apps/desktop/src/app/session/hooks/use-message-stream/gateway-event.ts",
+      "action": "upstream",
+      "note": "Official desktop split moved the legacy gateway event hook into gateway-event/ modules. Take the deletion, then reapply the fork source-scoped privileged-reply hardening to the new module boundary."
+    },
+    {
+      "pattern": "contributors/emails/agent@agents-Mac-mini.local",
+      "action": "upstream",
+      "note": "Both histories converge on the lowercase contributor identity; take upstream to avoid a Windows case-collision."
+    },
+    {
+      "pattern": "apps/desktop/src/app/chat/composer/status-stack/surface-var-lifecycle.test.tsx",
+      "action": "upstream",
+      "note": "Official composer-strip refactor removed this obsolete lifecycle test; take the upstream deletion."
+    },
+    {
+      "pattern": "pyproject.toml",
+      "action": "official_with_overlay",
+      "note": "Take official deps; re-apply fork-only optional extras after merge."
+    },
+    {
+      "pattern": "tools/lazy_deps.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream LAZY_DEPS map; re-apply fork tool.ai_scientist pin block after merge."
+    },
+    {
+      "pattern": "skills/media/youtube-content/**",
+      "action": "upstream",
+      "note": "Official helper tracks youtube-transcript-api v1.x and Hermes uv execution."
+    },
+    {
+      "pattern": "skills/creative/claude-design/SKILL.md",
+      "action": "upstream",
+      "note": "Official new creative skill; no fork-local counterpart exists."
+    },
+    {
+      "pattern": "skills/creative/design-md/SKILL.md",
+      "action": "upstream",
+      "note": "Official new creative skill; no fork-local counterpart exists."
+    },
+    {
+      "pattern": "skills/creative/pretext/SKILL.md",
+      "action": "upstream",
+      "note": "Official new creative skill; no fork-local counterpart exists."
+    },
+    {
+      "pattern": "skills/creative/ascii-video/SKILL.md",
+      "action": "upstream",
+      "note": "Fork deleted the bundled creative skill; restore the upstream maintained implementation."
+    },
+    {
+      "pattern": "skills/creative/manim-video/SKILL.md",
+      "action": "upstream",
+      "note": "Fork deleted the bundled creative skill; restore the upstream maintained implementation."
+    },
+    {
+      "pattern": "skills/creative/p5js/SKILL.md",
+      "action": "upstream",
+      "note": "Fork deleted the bundled creative skill; restore the upstream maintained implementation."
+    },
+    {
+      "pattern": "skills/creative/comfyui/tests/README.md",
+      "action": "upstream",
+      "note": "Official ComfyUI suite guidance follows the current test runner; restore the upstream documentation."
+    },
+    {
+      "pattern": "skills/creative/comfyui/scripts/_common.py",
+      "action": "upstream",
+      "note": "The fork retained the ComfyUI skill but had previously removed this shared helper; restore the official UTF-8 and security-maintained implementation."
+    },
+    {
+      "pattern": "skills/creative/comfyui/scripts/check_deps.py",
+      "action": "upstream",
+      "note": "The fork retained the ComfyUI skill but had previously removed this dependency checker; restore the official BOM-tolerant implementation."
+    },
+    {
+      "pattern": "skills/creative/comfyui/scripts/health_check.py",
+      "action": "upstream",
+      "note": "The fork retained the ComfyUI skill but had previously removed this health-check entry point; restore the official UTF-8 implementation."
+    },
+    {
+      "pattern": "skills/creative/comfyui/scripts/run_batch.py",
+      "action": "upstream",
+      "note": "The fork retained the ComfyUI skill but had previously removed this batch entry point; restore the official BOM-tolerant implementation."
+    },
+    {
+      "pattern": "skills/devops/kanban-worker/SKILL.md",
+      "action": "upstream",
+      "note": "Official new devops skill; no fork-local counterpart exists."
+    },
+    {
+      "pattern": "skills/email/himalaya/SKILL.md",
+      "action": "upstream",
+      "note": "Official new email skill; no fork-local counterpart exists."
+    },
+    {
+      "pattern": "skills/research/research-paper-writing/**",
+      "action": "upstream",
+      "note": "Official research paper writing skill package; restore upstream skill body and templates."
+    },
+    {
+      "pattern": "skills/productivity/nano-pdf/**",
+      "action": "upstream",
+      "note": "Official nano-pdf skill restored in #68595; fork deleted it during consolidate — take upstream."
+    },
+    {
+      "pattern": "skills/productivity/maps/**",
+      "action": "upstream",
+      "note": "Official maps skill is the declared dependency of product-price-monitor; restore the maintained implementation when the fork lacks it."
+    },
+    {
+      "pattern": "skills/productivity/ocr-and-documents/**",
+      "action": "upstream",
+      "note": "Official OCR/documents skill restored in #68595; fork deleted it during consolidate — take upstream."
+    },
+    {
+      "pattern": "skills/productivity/powerpoint/**",
+      "action": "upstream",
+      "note": "Official powerpoint skill refresh in #68595; fork deleted it during consolidate — take upstream."
+    },
+    {
+      "pattern": ".github/workflows/*",
+      "action": "upstream",
+      "note": "Keep official CI and security workflow changes."
+    },
+    {
+      "pattern": "apps/desktop/electron/windows-child-process.test.ts",
+      "action": "upstream",
+      "note": "Official behavior-focused Windows child-process coverage supersedes the legacy source-regex test while retaining the maintained child-process contract."
+    },
+    {
+      "pattern": "apps/desktop/electron/update-relaunch.ts",
+      "action": "upstream",
+      "note": "Official updater-process plus the repo-owned desktop-update handoff supersede this deleted legacy helper; retain the maintained handoff contract rather than replaying an obsolete relaunch implementation."
+    },
+    {
+      "pattern": "apps/desktop/electron/update-relaunch.test.ts",
+      "action": "upstream",
+      "note": "Official updater-process and desktop-update tests supersede the deleted legacy relaunch-helper tests."
+    },
+    {
+      "pattern": "skills/creative/ascii-art/SKILL.md",
+      "action": "upstream",
+      "note": "Restore the maintained upstream skill; its current cross-platform Python invocation supersedes the fork deletion."
+    },
+    {
+      "pattern": "skills/research/arxiv/SKILL.md",
+      "action": "upstream",
+      "note": "Restore the maintained upstream skill; its current cross-platform Python invocation supersedes the fork deletion."
+    },
+    {
+      "pattern": "apps/desktop/electron/main.ts",
+      "action": "official_with_overlay",
+      "note": "Take the official Desktop main process and three-way reapply the fork-only watchdog prewarm integration; fail closed rather than silently dropping its import.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "apps/desktop/src/app/desktop-controller.tsx",
+      "action": "upstream",
+      "note": "Official contribution-shell wiring already carries resetViewSync, so retire the legacy controller with the upstream architecture."
+    },
+    {
+      "pattern": "apps/desktop/src/components/pane-shell/pane-shell.tsx",
+      "action": "upstream",
+      "note": "Official layout-tree tracks pane width overrides without the legacy resizable gate, superseding the fork fix."
+    },
+    {
+      "pattern": "tests/tools/test_stage2_hook_*.py",
+      "action": "upstream",
+      "note": "Upstream c918d07b5 moved stage2 hook contracts to tests/docker/ runtime tests."
+    },
+    {
+      "pattern": "tests/hermes_cli/test_setup_ollama_cloud_force_refresh.py",
+      "action": "upstream",
+      "note": "Upstream wave-1 low-value test prune deleted this file; take official deletion over fork retention."
+    },
+    {
+      "pattern": "tools/url_safety.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream SSRF guards; keep fork SSRFProtectedTransport / DNS-timeout / env-proxy helpers and ensure httpx+URLPattern imports survive overlay.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "plugins/memory/ebbinghaus/**",
+      "action": "preserve_custom",
+      "note": "Fork-only Ebbinghaus bounded/dream memory; absent from NousResearch upstream."
+    },
+    {
+      "pattern": "skills/autonomous-ai-agents/ebbinghaus-memory/**",
+      "action": "preserve_custom",
+      "note": "Fork-only Ebbinghaus skill docs and procedures."
+    },
+    {
+      "pattern": "tests/plugins/test_ebbinghaus*.py",
+      "action": "preserve_custom",
+      "note": "Fork-only Ebbinghaus plugin tests."
+    },
+    {
+      "pattern": "apps/desktop/src/plugins/hermes-bots/tests/mention-handoff-quoting.test.mjs",
+      "action": "upstream",
+      "note": "Official Bot Mode now resolves mentions to message_agent without shell handoff; retire the stale fork shell-command regression test."
+    },
+    {
+      "pattern": "fork/**",
+      "action": "preserve_custom",
+      "note": "Fork layout docs (README/AGENTS.md) for official vs custom navigation; not upstream."
+    },
+    {
+      "pattern": "brain/*",
+      "action": "preserve_custom",
+      "note": "Hakua / sovereign identity and brain context files."
+    },
+    {
+      "pattern": "vendor/openclaw-mirror/extensions/*",
+      "action": "preserve_custom",
+      "note": "Fork-owned OpenClaw extensions (hypura-harness, vrchat-relay, hypura-provider)."
+    },
+    {
+      "pattern": "vendor/openclaw-mirror/extensions/*/scripts/generated/*",
+      "action": "drop_generated",
+      "note": "Exclude generated harness artifacts from merge replay."
+    },
+    {
+      "pattern": "vendor/openclaw-mirror/ShinkaEvolve/**",
+      "action": "preserve_custom",
+      "note": "Local ShinkaEvolve vendor pin for harness evolution."
+    },
+    {
+      "pattern": "vendor/openclaw-mirror/AI-Scientist/**",
+      "action": "preserve_custom",
+      "note": "Local AI-Scientist vendor pin for harness evolution."
+    },
+    {
+      "pattern": "tools/harness_tools.py",
+      "action": "preserve_custom",
+      "note": "Hermes-native harness tool bridge."
+    },
+    {
+      "pattern": "tools/voicevox_tts_tool.py",
+      "action": "preserve_custom",
+      "note": "Ported from OpenClaw live2d-companion; keep until upstream parity."
+    },
+    {
+      "pattern": "tools/vrchat_osc_tool.py",
+      "action": "preserve_custom",
+      "note": "Ported VRChat OSC control."
+    },
+    {
+      "pattern": "tools/shinka_evolve_tool.py",
+      "action": "preserve_custom",
+      "note": "ShinkaEvolve tool surface (toolset self_evolution / shinka_run); vendor/shinka-osint + Hermes credential bridge."
+    },
+    {
+      "pattern": "tools/shinka_evolve_env.py",
+      "action": "preserve_custom",
+      "note": "Hermes API-key / OAuth bridge into ShinkaEvolve subprocess env (reuses ai_scientist_env ladder)."
+    },
+    {
+      "pattern": "tools/ai_scientist_tool.py",
+      "action": "preserve_custom",
+      "note": "AI-Scientist tool surface (toolset self_evolution / ai_scientist_research)."
+    },
+    {
+      "pattern": "tools/ai_scientist_env.py",
+      "action": "preserve_custom",
+      "note": "Hermes credential ladder for AI-Scientist and ShinkaEvolve."
+    },
+    {
+      "pattern": "tools/ai_scientist_deps.py",
+      "action": "preserve_custom",
+      "note": "AI-Scientist dependency bootstrap helpers."
+    },
+    {
+      "pattern": "hermes_cli/harness.py",
+      "action": "preserve_custom",
+      "note": "Harness CLI launcher."
+    },
+    {
+      "pattern": "plugins/web/parallel/provider.py",
+      "action": "preserve_custom",
+      "note": "Fork keyless Parallel MCP default (search.parallel.ai/mcp without API key)."
+    },
+    {
+      "pattern": "plugins/hermes-antigravity/**",
+      "action": "preserve_custom",
+      "note": "Fork-only Antigravity CLI (agy) isolated harness bridge — agy --print via plugin subprocess, zero core coupling."
+    },
+    {
+      "pattern": "tools/web_tools.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream web plugin dispatch; overlay keyless Parallel backend selection.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tools/environments/local.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream env-security fixes; overlay Windows-native shell compatibility.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tools/environments/persistent_shell.py",
+      "action": "preserve_custom",
+      "note": "Windows persistent shell backend.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tools/environments/platform_shell_compat.py",
+      "action": "preserve_custom",
+      "note": "Cross-platform shell compat harness.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "README.md",
+      "action": "official_with_overlay",
+      "note": "Merge official README then re-apply Windows fork section.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "gateway/run.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream security/gateway fixes; overlay fork gateway hooks.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "run_agent.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream agent loop fixes; preserve fork tool intercepts.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "agent/prompt_builder.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream prompt hardening; keep brain/context injection paths.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "model_tools.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream tool orchestration; preserve harness toolset wiring.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "toolsets.py",
+      "action": "official_with_overlay",
+      "note": "Merge toolset lists: official base + harness/voice/vrchat/self_evolution (ai_scientist_research, shinka_run). send_message stays out of _HERMES_CORE_TOOLS per upstream #47856; see overlay_sanitizers.toolsets.py. Never hand-merge — sanitizer + overlay only.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "hermes_cli/config_defaults.py",
+      "action": "official_with_overlay",
+      "note": "Merge the official pure-data configuration API with fork defaults for harness, VRChat, self-evolution, memory, providers, and extension metadata.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "hermes_cli/config.py",
+      "action": "official_with_overlay",
+      "note": "Merge official configuration loaders and migrations with fork environment migration metadata.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "hermes_cli/commands.py",
+      "action": "manual_api_followup",
+      "note": "Compose official attended worktree prune with fork suggestions/suggest, blueprint/bp, and auth registrations; semantic invariant is mandatory after overlay.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "hermes_cli/main.py",
+      "action": "official_with_overlay",
+      "note": "Take the official worktree CLI parser and built-in fast-path while retaining fork harness and extension subcommands.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "agent/conversation_loop.py",
+      "action": "official_with_overlay",
+      "note": "Take official output-cap and relay recovery fixes, then retain fork conversation-loop extensions at their non-overlapping seams.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "agent/system_prompt.py",
+      "action": "official_with_overlay",
+      "note": "Take official memory-surface guidance while retaining fork prompt sections through the current prompt API.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "cli.py",
+      "action": "official_with_overlay",
+      "note": "Take official terminal-key handling fixes while retaining fork CLI integrations at separate key-map seams.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "gateway/platforms/api_server.py",
+      "action": "official_with_overlay",
+      "note": "Take official reasoning-ladder API support while preserving fork API-server routes at non-overlapping seams.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tests/run_agent/test_in_place_compaction.py",
+      "action": "official_with_overlay",
+      "note": "Retain fork durable in-place compaction coverage and add official salvage and anti-thrash cases.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tools/memory_tool.py",
+      "action": "official_with_overlay",
+      "note": "Take official memory availability gating while retaining fork memory-provider integrations through the registry API.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tui_gateway/server.py",
+      "action": "official_with_overlay",
+      "note": "Take official profile-scoped Projects RPC changes while preserving fork gateway methods at non-overlapping registration seams.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "apps/desktop/electron/session-windows.ts",
+      "action": "manual_api_followup",
+      "note": "Manually compose official peer-window URL routing with fork isAllowedChatNavigation hardening; both exports are required.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "apps/desktop/electron/session-windows.test.ts",
+      "action": "manual_api_followup",
+      "note": "Retain navigation-origin hardening tests and add official peer-window URL tests in one suite.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "cli-config.yaml.example",
+      "action": "manual_api_followup",
+      "note": "Remove the obsolete flush_min_turns example while retaining fork Ebbinghaus provider documentation.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "scripts/sync_upstream.py",
+      "action": "preserve_custom",
+      "note": "Fork merge automation scripts."
+    },
+    {
+      "pattern": "scripts/merge_tools/*",
+      "action": "preserve_custom",
+      "note": "Fork policy-based merge toolkit."
+    },
+    {
+      "pattern": "scripts/sync_openclaw_vendor.py",
+      "action": "preserve_custom",
+      "note": "Layered OpenClaw vendor sync (openclaw-sync + clawdbot-main)."
+    },
+    {
+      "pattern": "scripts/setup_open_webui.sh",
+      "action": "preserve_custom",
+      "note": "Fork-owned Open WebUI bootstrap; upstream removed this helper, but the fork still ships it as an optional local integration."
+    },
+    {
+      "pattern": "scripts/merge_tools/openclaw_*",
+      "action": "preserve_custom",
+      "note": "Layered OpenClaw merge helpers."
+    },
+    {
+      "pattern": "scripts/openclaw_ports/*",
+      "action": "preserve_custom",
+      "note": "CLI ports from clawdbot-main scripts/tools."
+    },
+    {
+      "pattern": "scripts/sync_all.py",
+      "action": "preserve_custom",
+      "note": "Unified upstream + OpenClaw sync entrypoint."
+    },
+    {
+      "pattern": "tests/tools/test_local_persistent.py",
+      "action": "preserve_custom",
+      "note": "Windows shell regression tests.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tests/tools/test_local_env_blocklist.py",
+      "action": "official_with_overlay",
+      "note": "Take upstream env-security assertions; overlay Windows-specific regressions.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "tests/hermes_cli/test_update_gateway_restart.py",
+      "action": "upstream",
+      "note": "Official upstream removed the legacy gateway restart test path.",
+      "context": "overlap_only"
+    },
+    {
+      "pattern": "AGENTS.md",
+      "action": "official_with_overlay",
+      "note": "Merge official AGENTS.md; retain fork Windows/profile notes.",
+      "context": "overlap_only"
+    }
+  ]
+}

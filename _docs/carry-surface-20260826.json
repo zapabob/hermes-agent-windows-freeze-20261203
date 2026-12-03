@@ -1,0 +1,257 @@
+{
+  "definitions": {
+    "coupling_1": "test, docs, workflow, or generated documentation path",
+    "coupling_2": "other runtime or source path",
+    "coupling_3": "path is named by CARRY.yaml",
+    "cs": "count of upstream-owned files directly modified",
+    "cwc": "sum(upstream frequency * patch size * semantic coupling)",
+    "excluded": [
+      "_docs/carry-surface-20260826.json",
+      "_docs/carry-surface-20260826.md"
+    ],
+    "excluded_prefixes": [
+      "_docs/"
+    ],
+    "loc": "added plus deleted lines from frozen upstream to committed HEAD",
+    "upstream_owned": "path exists in the frozen upstream tree",
+    "utr": "upstream-owned fork LOC divided by all fork-specific LOC"
+  },
+  "merge_base_sha": "1fe0f2f3ac9748ce799272eb93bee2937b5ab802",
+  "schema_version": 1,
+  "snapshot_sha": "b51c055a12220f8c7c18660e8599365012e19532",
+  "summary": {
+    "all_fork_specific_loc": 3266542,
+    "carry_surface_files": 5196,
+    "cwc": 87623981,
+    "fork_owned_loc": 1687650,
+    "upstream_owned_fork_loc": 1578892,
+    "utr": 0.483353
+  },
+  "top_carry_risks": [
+    {
+      "added": 30606,
+      "cwc": 10594532,
+      "deleted": 2921,
+      "patch_size": 33527,
+      "path": "gateway/run.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 158
+    },
+    {
+      "added": 20531,
+      "cwc": 6200460,
+      "deleted": 1225,
+      "patch_size": 21756,
+      "path": "hermes_cli/web_server.py",
+      "semantic_coupling": 3,
+      "upstream_frequency": 95
+    },
+    {
+      "added": 21653,
+      "cwc": 3874332,
+      "deleted": 3505,
+      "patch_size": 25158,
+      "path": "cli.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 77
+    },
+    {
+      "added": 17211,
+      "cwc": 3798720,
+      "deleted": 2574,
+      "patch_size": 19785,
+      "path": "tui_gateway/server.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 96
+    },
+    {
+      "added": 15151,
+      "cwc": 3639104,
+      "deleted": 1095,
+      "patch_size": 16246,
+      "path": "hermes_state.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 112
+    },
+    {
+      "added": 13782,
+      "cwc": 3502248,
+      "deleted": 2210,
+      "patch_size": 15992,
+      "path": "hermes_cli/main.py",
+      "semantic_coupling": 3,
+      "upstream_frequency": 73
+    },
+    {
+      "added": 8653,
+      "cwc": 3462456,
+      "deleted": 4315,
+      "patch_size": 12968,
+      "path": "agent/auxiliary_client.py",
+      "semantic_coupling": 3,
+      "upstream_frequency": 89
+    },
+    {
+      "added": 11177,
+      "cwc": 3131655,
+      "deleted": 1104,
+      "patch_size": 12281,
+      "path": "hermes_cli/update_cmd.py",
+      "semantic_coupling": 3,
+      "upstream_frequency": 85
+    },
+    {
+      "added": 8622,
+      "cwc": 2438820,
+      "deleted": 942,
+      "patch_size": 9564,
+      "path": "agent/conversation_loop.py",
+      "semantic_coupling": 3,
+      "upstream_frequency": 85
+    },
+    {
+      "added": 7011,
+      "cwc": 1653284,
+      "deleted": 3070,
+      "patch_size": 10081,
+      "path": "agent/context_compressor.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 82
+    },
+    {
+      "added": 9346,
+      "cwc": 1530024,
+      "deleted": 992,
+      "patch_size": 10338,
+      "path": "run_agent.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 74
+    },
+    {
+      "added": 4434,
+      "cwc": 1353180,
+      "deleted": 2688,
+      "patch_size": 7122,
+      "path": "agent/conversation_compression.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 95
+    },
+    {
+      "added": 4629,
+      "cwc": 1280256,
+      "deleted": 2039,
+      "patch_size": 6668,
+      "path": "hermes_cli/config_defaults.py",
+      "semantic_coupling": 3,
+      "upstream_frequency": 64
+    },
+    {
+      "added": 5492,
+      "cwc": 1207274,
+      "deleted": 2777,
+      "patch_size": 8269,
+      "path": "agent/chat_completion_helpers.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 73
+    },
+    {
+      "added": 7104,
+      "cwc": 1103424,
+      "deleted": 2748,
+      "patch_size": 9852,
+      "path": "cron/scheduler.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 56
+    },
+    {
+      "added": 6543,
+      "cwc": 1048684,
+      "deleted": 1283,
+      "patch_size": 7826,
+      "path": "hermes_cli/models.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 67
+    },
+    {
+      "added": 6256,
+      "cwc": 1027654,
+      "deleted": 981,
+      "patch_size": 7237,
+      "path": "gateway/slash_commands.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 71
+    },
+    {
+      "added": 9300,
+      "cwc": 995716,
+      "deleted": 1523,
+      "patch_size": 10823,
+      "path": "hermes_cli/auth.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 46
+    },
+    {
+      "added": 5647,
+      "cwc": 955092,
+      "deleted": 2731,
+      "patch_size": 8378,
+      "path": "hermes_cli/gateway.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 57
+    },
+    {
+      "added": 5940,
+      "cwc": 907416,
+      "deleted": 2462,
+      "patch_size": 8402,
+      "path": "gateway/platforms/base.py",
+      "semantic_coupling": 3,
+      "upstream_frequency": 36
+    },
+    {
+      "added": 9258,
+      "cwc": 899484,
+      "deleted": 519,
+      "patch_size": 9777,
+      "path": "tools/mcp_tool.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 46
+    },
+    {
+      "added": 10876,
+      "cwc": 834480,
+      "deleted": 3032,
+      "patch_size": 13908,
+      "path": "hermes_cli/kanban_db.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 30
+    },
+    {
+      "added": 4891,
+      "cwc": 771984,
+      "deleted": 2257,
+      "patch_size": 7148,
+      "path": "hermes_cli/config.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 54
+    },
+    {
+      "added": 8143,
+      "cwc": 700500,
+      "deleted": 3532,
+      "patch_size": 11675,
+      "path": "plugins/platforms/telegram/adapter.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 30
+    },
+    {
+      "added": 4124,
+      "cwc": 692560,
+      "deleted": 2172,
+      "patch_size": 6296,
+      "path": "agent/agent_runtime_helpers.py",
+      "semantic_coupling": 2,
+      "upstream_frequency": 55
+    }
+  ]
+}

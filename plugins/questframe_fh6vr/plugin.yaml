@@ -1,0 +1,37 @@
+name: questframe-fh6vr
+version: 0.8.5
+description: "Hermes bridge for QuestFrame PCVR Toolkit, FH6VR probes, support reports, and Unity/VCC diagnostics."
+author: "Hermes local plugin"
+kind: standalone
+platforms:
+  - windows
+  - linux
+provides_tools:
+  - questframe_status
+  - questframe_setup
+  - questframe_fh6vr_preflight
+  - questframe_rtx3060_profiles
+  - questframe_rtx3060_selftest
+  - questframe_session_readiness
+  - questframe_graphics_session
+  - questframe_frame_loop
+  - questframe_dibr_swapchain
+  - questframe_fh6_capture_preflight
+  - questframe_live_capture_selftest
+  - questframe_depth_surface_selftest
+  - questframe_depth_reader_selftest
+  - questframe_depth_producer_selftest
+  - questframe_companion_depth_producer_selftest
+  - questframe_color_depth_pairing_selftest
+  - questframe_openxr_presentation_selftest
+  - questframe_immersive_presentation_loop_selftest
+  - questframe_cockpit_presence_selftest
+  - questframe_kofi_parity_selftest
+  - questframe_pcvr_management_selftest
+  - questframe_hermes_bridge_selftest
+  - questframe_hmd_controller_input_selftest
+  - questframe_vcc_health
+  - questframe_support_report
+  - questframe_unity_scan
+provides_cli:
+  - questframe

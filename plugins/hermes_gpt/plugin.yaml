@@ -1,0 +1,11 @@
+name: hermes-gpt
+version: 0.1.0
+description: "Hermes Agent MCP sidecar with OAuth 2.1/PKCE for ChatGPT over HTTPS; local stdio and loopback modes remain available."
+author: "asimons81/hermes-gpt contributors; packaged for Hermes Agent"
+kind: standalone
+platforms:
+  - windows
+  - linux
+  - macos
+provides_cli:
+  - hermes-gpt
