@@ -1,0 +1,90 @@
+THIRD_PARTY_NOTICES
+===================
+For the freeze repository: zapabob/hermes-agent-windows-freeze-20261203
+Freeze reference commit: e03553f99955bdd6539cff0ffd93c4b2e1919dd1
+(downstream zapabob/hermes-agent-windows, main at freeze time)
+Status: per-submodule license verification recorded 2026-12-04.
+
+1. Root project license
+-----------------------
+The root project is distributed under the MIT License (see LICENSE at the
+freeze tag commit). The full license text ships with the repository and is
+preserved unchanged. Authorship/attribution information is preserved per
+DOWNSTREAM_POLICY.md at the same commit. No vendor names have been removed
+by any transform; a vendor name appearing in code, configuration, submodule
+URLs, or documentation is not evidence of a licensing obligation or of
+forced vendor lock-in.
+
+2. License / notice files in the tracked tree at the freeze commit
+------------------------------------------------------------------
+  LICENSE                                                          (root, MIT)
+  apps/desktop/src/plugins/hermes-bots/LICENSE
+  optional-skills/software-development/ast-grep/LICENSE
+  plugins/hermes-achievements/LICENSE
+  plugins/hermes_gpt/LICENSE
+  plugins/security-guidance/LICENSE
+  plugins/security-guidance/NOTICE
+  skills/creative/humanizer/LICENSE
+  skills/productivity/docx/LICENSE
+  skills/productivity/pdf/LICENSE
+  skills/productivity/powerpoint/LICENSE
+  skills/productivity/xlsx/LICENSE
+  website/vendor/braces-iterative/LICENSE
+
+3. Submodules
+-------------
+The freeze repository carries ONLY the .gitmodules declarations and the
+gitlink SHAs of its 21 submodules. Submodule content is NOT redistributed
+in this repository. A consumer initializing submodules fetches content
+from the declared upstream URLs at the pinned SHAs listed below and must
+review each upstream's license terms directly.
+
+Per-submodule license verification was performed against the exact pinned
+commit in each submodule object store. Labels below are best-effort
+identifications from the license file text, not legal advice.
+
+  path                                   pinned SHA                              license at pinned SHA
+  -------------------------------------- --------------------------------------- ------------------------------------
+  plugins/artemis                        351ca8422f7b5b54e80a9c1ce03a222e02415b6b  Apache-2.0
+  plugins/artex                          e5fe5b28788d29593d834699f50d2f331a13a23d  AGPL-3.0-only (LICENSE text contains no "or later" grant)
+  plugins/hermes-bot-mode/desktop        4050cc9aef81110b15af563788c1b04988520092  MIT
+  plugins/muse                           373c2617d763db71f69e22ddadbdd609374bf073  MIT
+  plugins/rustxng                        0aa36b3d27648e35b1001410a2df720d01e21ee1  AGPL-3.0-only (LICENSE; NOTICE file also present)
+  vendor/airi                            71ab78e114c0d11e5a34fe3da39510a0980abd81  MIT
+  vendor/akari-video                     12b63130cc05dfc1efff973508a33f4fe3a27129  MIT (LICENSE + NOTICE.md)
+  vendor/buzz                            24a370606044c0c7be787cc2fd98ec0bfe1d606b  Apache-2.0
+  vendor/cloakbrowser                    146f46e07d4213e54f2c1440aa20093474823371  MIT
+  vendor/familiar                        246831133ef6d9738085f370c45dc2805f8741ed  MIT
+  vendor/heygen-cli                      27f93c98ee5d798eadca0d7a5f1e6845431c315c  Apache-2.0 (LICENSE + NOTICE)
+  vendor/neuro-sdk                       0cad33ac692f6cc90d36747fea9bbc53ca34b97a  MIT (LICENSE.md)
+  vendor/officecli                       585c0dc283311a47c37578d1189fb96133e437f5  Apache-2.0 (LICENSE + NOTICE)
+  vendor/oh-my-hermes                    6f8dac60abef36978dda326e9cd5b838f77e5030  MIT
+  vendor/openclaw-mirror/AI-Scientist    1de1dbc1f4ee2c5f61e9c94348d55eb51d7fa2eb  AI Scientist Source Code License v1.0 (RAIL-based; SOURCE-AVAILABLE, use restrictions apply)
+  vendor/openclaw-mirror/ATLAS           cbd345d4bdcdb5a41e9831f13c0d4099a8a569bf  ATLAS Source Available License v1.0 (source-available; Copyright (c) 2026 Isaac Tigges)
+  vendor/openclaw-mirror/ShinkaEvolve    3aa22d20c3634dc35df99f631de94dc3f0889355  Apache-2.0
+  vendor/openmanus                       fbf434795d2d95c2d75efc1968aabfb7cf7b4859  MIT
+  vendor/OpenMausBot                     7e28ea4174e1bd8e23175293862f011c469eb453  Apache-2.0 (LICENSE + NOTICE)
+  vendor/shinka-osint                    c4a743908fa5a7ab9cd62843aa44c98738ffda71  Apache-2.0
+  vendor/SillyTavern                     098c5fb8c181f2df2ffa1baab83148675cda2c85  AGPL-3.0-only
+
+Submodule notes:
+- Two pinned submodules are source-available rather than OSI-approved open
+  source: vendor/openclaw-mirror/AI-Scientist and vendor/openclaw-mirror/ATLAS.
+  This freeze does not redistribute their content; consumers who fetch them
+  must read and comply with their license terms.
+- AGPL-3.0-only labels mean the license file text grants no "or any later
+  version" option; consumers must treat the pinned content as AGPL-3.0
+  (the exact text ships in each fetched submodule).
+- upstream/downstream declared URLs are recorded in .gitmodules at the
+  freeze commit; no URLs were rewritten in the freeze.
+
+4. Boundary
+-----------
+This file covers the freeze repository content only. The separately
+distributed operating product (not this freeze) requires its own notice
+review for everything it ships at runtime.
+
+This file is informational and is not a compliance certificate or legal
+opinion. License labels were derived programmatically from the first lines
+of each license file at the pinned commit; discrepancies should be reported
+against the freeze repository.

@@ -1,0 +1,54 @@
+freeze:
+  tag: windows-freeze-20261203
+  source_repository: https://github.com/zapabob/hermes-agent-windows
+  source_head: e03553f99955bdd6539cff0ffd93c4b2e1919dd1
+  source_tree: 6eb245ef50a5b39da994ea81d15cad2733d26316
+  source_state: shallow repository (depth-1 grafts on all refs); deep history preserved privately and not published
+  published_tree: 487f5d4dc37c9d27facd317a9d3d93ce7fa7f725
+  freeze_root_commit: 4c36063bfc001e0184dfcf9a0f38e2584670a99f
+  main_head: docs commit on top of the freeze root commit (repository HEAD)
+transform:
+  required: true
+  excluded_paths:
+    - docs/windows/selective-security-20261003/
+  exclusion_reason: PD-1 - local machine-owner username residue in security-review documents; content preserved privately
+  published_tree_differs_from_source_tree: true
+  other_transformations: none
+residue:
+  statement: tracked files outside the excluded directory contain the machine-owner username in path examples; accepted as non-secret residue per PD-1
+  username_occurrences_in_published_tree: 3512
+secret_scan:
+  patterns: 13 high-signal + generic patterns (same set as source-tree scan)
+  scan_target: exact published tree 487f5d4dc37c9d27facd317a9d3d93ce7fa7f725
+  result_summary: see scan logs recorded before first push; pattern-based scan is not proof of absence of all secret forms
+known_differences:
+  - the frozen tree contains 20 submodule gitlinks recorded as-is; submodule content is not vendored here
+  - plugins/artex exists only in the source index (staged, never committed at the frozen commit) and is absent from the frozen tree; a fresh clone will not create it
+submodule_gitlinks:
+  count: 20
+  - { path: plugins/artemis, sha: 351ca8422f7b5b54e80a9c1ce03a222e02415b6b }
+  - { path: plugins/hermes-bot-mode/desktop, sha: 4050cc9aef81110b15af563788c1b04988520092 }
+  - { path: plugins/muse, sha: 373c2617d763db71f69e22ddadbdd609374bf073 }
+  - { path: plugins/rustxng, sha: 0aa36b3d27648e35b1001410a2df720d01e21ee1 }
+  - { path: vendor/OpenMausBot, sha: 7e28ea4174e1bd8e23175293862f011c469eb453 }
+  - { path: vendor/SillyTavern, sha: 098c5fb8c181f2df2ffa1baab83148675cda2c85 }
+  - { path: vendor/airi, sha: 71ab78e114c0d11e5a34fe3da39510a0980abd81 }
+  - { path: vendor/akari-video, sha: 12b63130cc05dfc1efff973508a33f4fe3a27129 }
+  - { path: vendor/buzz, sha: 24a370606044c0c7be787cc2fd98ec0bfe1d606b }
+  - { path: vendor/cloakbrowser, sha: 146f46e07d4213e54f2c1440aa20093474823371 }
+  - { path: vendor/familiar, sha: 246831133ef6d9738085f370c45dc2805f8741ed }
+  - { path: vendor/heygen-cli, sha: 27f93c98ee5d798eadca0d7a5f1e6845431c315c }
+  - { path: vendor/neuro-sdk, sha: 0cad33ac692f6cc90d36747fea9bbc53ca34b97a }
+  - { path: vendor/officecli, sha: 585c0dc283311a47c37578d1189fb96133e437f5 }
+  - { path: vendor/oh-my-hermes, sha: 6f8dac60abef36978dda326e9cd5b838f77e5030 }
+  - { path: vendor/openclaw-mirror/AI-Scientist, sha: 1de1dbc1f4ee2c5f61e9c94348d55eb51d7fa2eb }
+  - { path: vendor/openclaw-mirror/ATLAS, sha: cbd345d4bdcdb5a41e9831f13c0d4099a8a569bf }
+  - { path: vendor/openclaw-mirror/ShinkaEvolve, sha: 3aa22d20c3634dc35df99f631de94dc3f0889355 }
+  - { path: vendor/openmanus, sha: fbf434795d2d95c2d75efc1968aabfb7cf7b4859 }
+  - { path: vendor/shinka-osint, sha: c4a743908fa5a7ab9cd62843aa44c98738ffda71 }
+licenses:
+  root: MIT (LICENSE preserved unchanged)
+  third_party: see THIRD_PARTY_NOTICES
+verification:
+  private_restore_test: PASS (shallow-scope restore; private preserve)
+  note: freeze preservation and this publication were executed by an autonomous continuation session
