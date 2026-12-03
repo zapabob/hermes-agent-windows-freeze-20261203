@@ -11,8 +11,9 @@ operation and future work continue in the source repository and on upstream
 
 - One root commit tagged `windows-freeze-20261203` whose tree equals the source tree at the
   frozen commit, minus one excluded directory (see below).
-- A docs commit on `main` adding `README.md`, `FREEZE_MANIFEST.yaml` and
-  `THIRD_PARTY_NOTICES`.
+- A docs commit on `main` adding `FREEZE_MANIFEST.yaml` and `THIRD_PARTY_NOTICES` and
+  replacing the source `README.md` with this freeze documentation; the frozen source
+  README remains reachable via the freeze tag.
 - The frozen commit is the shallow (depth-1) view of the source repository.
   Deep history exists only in a private preservation area and is not published.
 

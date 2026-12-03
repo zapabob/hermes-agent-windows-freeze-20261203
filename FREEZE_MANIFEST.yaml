@@ -14,6 +14,11 @@ transform:
   exclusion_reason: PD-1 - local machine-owner username residue in security-review documents; content preserved privately
   published_tree_differs_from_source_tree: true
   other_transformations: none
+  entry_counts:
+    source_tree_entries: 14537
+    excluded_entries: 1063
+    published_tree_entries: 13474
+    docs_commit_tree_entries: 13476 (published tree + FREEZE_MANIFEST.yaml + THIRD_PARTY_NOTICES; README.md replaced)
 residue:
   statement: tracked files outside the excluded directory contain the machine-owner username in path examples; accepted as non-secret residue per PD-1
   username_occurrences_in_published_tree: 3512
@@ -24,6 +29,7 @@ secret_scan:
 known_differences:
   - the frozen tree contains 20 submodule gitlinks recorded as-is; submodule content is not vendored here
   - plugins/artex exists only in the source index (staged, never committed at the frozen commit) and is absent from the frozen tree; a fresh clone will not create it
+  - main README.md is freeze documentation and replaces the frozen source README.md; the frozen source README.md (blob 2655e65225f494125ee29c2dc623bb29f2ccb68d) remains reachable via the freeze tag tree
 submodule_gitlinks:
   count: 20
   - { path: plugins/artemis, sha: 351ca8422f7b5b54e80a9c1ce03a222e02415b6b }
